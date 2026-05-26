@@ -153,8 +153,8 @@ const PostDetail = () => {
                                 <span className="text-xs text-gray-500">U</span>
                             </div>
                             <div className="flex flex-col">
-                                <span className="text-xs font-semibold text-gray-500">
-                                    {String(c.user_id).slice(0, 8)}...
+                                <span className="text-xs font-semibold text-gray-900">
+                                    {c.username}
                                 </span>
                                 <span className="text-sm">{c.content}</span>
                                 <span className="text-xs text-gray-400 mt-0.5">
