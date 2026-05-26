@@ -4,6 +4,7 @@ const useFetch = (url) => {
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState([]);
     const [error, setError] = useState(null);
+    const [tick, setTick] = useState(0);
 
     useEffect(() => {
         const getData = async () => {
@@ -22,13 +23,11 @@ const useFetch = (url) => {
             }
         };
         getData();
-    }, [url]);
+    }, [url, tick]);
 
-    return {
-        loading,
-        data,
-        error,
-    };
+    const refetch = () => setTick(t => t + 1);
+
+    return { loading, data, error, refetch };
 };
 
 export default useFetch;
